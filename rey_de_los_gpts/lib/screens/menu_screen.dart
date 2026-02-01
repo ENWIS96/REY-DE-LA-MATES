@@ -6,6 +6,7 @@ import '../services/storage_service.dart';
 import 'category_screen.dart';
 import 'stats_screen.dart';
 import 'leaderboard_screen.dart';
+import 'edit_name_screen.dart';
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
@@ -80,12 +81,35 @@ class _MenuScreenState extends State<MenuScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '👑 ${_stats!.playerName}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
+                  GestureDetector(
+                    onTap: () async {
+                      final result = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const EditNameScreen(),
+                        ),
+                      );
+                      if (result == true) {
+                        _loadStats(); // Recargar stats si se cambió el nombre
+                      }
+                    },
+                    child: Row(
+                      children: [
+                        Text(
+                          '👑 ${_stats!.playerName}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(
+                          Icons.edit,
+                          color: Colors.white.withOpacity(0.7),
+                          size: 20,
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 5),

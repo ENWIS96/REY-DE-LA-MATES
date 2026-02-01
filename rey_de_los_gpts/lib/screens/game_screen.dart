@@ -124,15 +124,18 @@ class _GameScreenState extends State<GameScreen> {
 
     if (!mounted) return;
 
+    // Easter egg si completó el nivel máximo (50)
+    final bool isMaxLevel = widget.level == 50 && _correctAnswers >= 7;
+
     // Mostrar diálogo de resultados
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => _buildResultDialog(),
+      builder: (context) => _buildResultDialog(isMaxLevel: isMaxLevel),
     );
   }
 
-  Widget _buildResultDialog() {
+  Widget _buildResultDialog({bool isMaxLevel = false}) {
     final accuracy = (_correctAnswers / _totalQuestions * 100).round();
     final passed = _correctAnswers >= 7;
 
@@ -187,12 +190,49 @@ class _GameScreenState extends State<GameScreen> {
                   color: Colors.amber,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text(
-                  '🔓 Nivel Desbloqueado!',
-                  style: TextStyle(
+                child: Text(
+                  isMaxLevel ? '👑 ¡Categoría Completada!' : '🔓 Nivel Desbloqueado!',
+                  style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
+                ),
+              ),
+            ],
+            if (isMaxLevel) ...[
+              const SizedBox(height: 15),
+              Container(
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.white.withOpacity(0.3), width: 2),
+                ),
+                child: Column(
+                  children: [
+                    const Text(
+                      '🎮',
+                      style: TextStyle(fontSize: 30),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Desarrollado por',
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.8),
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    const Text(
+                      'ENFIS',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 2,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
