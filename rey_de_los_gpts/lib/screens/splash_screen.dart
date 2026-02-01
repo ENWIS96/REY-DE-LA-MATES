@@ -188,7 +188,7 @@ class _SplashScreenState extends State<SplashScreen> {
               
               // Título
               Text(
-                'REY DE LOS GPTs',
+                'REY DE LA INFORMÁTICA',
                 style: TextStyle(
                   fontSize: 42,
                   fontWeight: FontWeight.bold,
